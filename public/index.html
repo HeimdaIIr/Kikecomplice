@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kikécomplice - Jeu de la complicité</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MODAL: PAGE D'ACCUEIL -->
+    <div id="home-screen" class="modal">
+        <div class="modal-content">
+            <h1>Kikécomplice</h1>
+            <p class="subtitle">Jeu de la complicité en ligne</p>
+
+            <div class="connection-options">
+                <div class="option-card">
+                    <h3>Créer une salle</h3>
+                    <p>Invitez vos amis à jouer</p>
+                    <button id="create-room-btn" class="btn btn-primary">Créer</button>
+                </div>
+
+                <div class="option-card">
+                    <h3>Rejoindre une salle</h3>
+                    <p>Avec un code de salle</p>
+                    <button id="join-room-btn" class="btn btn-secondary">Rejoindre</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="rules-btn" class="btn btn-secondary">Règles du jeu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CRÉER UNE SALLE -->
+    <div id="create-room-screen" class="modal hidden">
+        <div class="modal-content">
+            <h2>Créer une salle</h2>
+
+            <div class="setup-section">
+                <label for="host-name">Votre pseudo</label>
+                <input type="text" id="host-name" placeholder="Entrez votre pseudo" maxlength="20">
+            </div>
+
+            <div class="setup-section">
+                <label for="room-password">Mot de passe (optionnel)</label>
+                <input type="password" id="room-password" placeholder="Laisser vide pour aucun mot de passe">
+                <small>Protégez votre salle avec un mot de passe</small>
+            </div>
+
+            <div class="button-group">
+                <button id="back-from-create-btn" class="btn btn-secondary">Retour</button>
+                <button id="confirm-create-btn" class="btn btn-primary">Créer la salle</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REJOINDRE UNE SALLE -->
+    <div id="join-room-screen" class="modal hidden">
+        <div class="modal-content">
+            <h2>Rejoindre une salle</h2>
+
+            <div class="setup-section">
+                <label for="join-name">Votre pseudo</label>
+                <input type="text" id="join-name" placeholder="Entrez votre pseudo" maxlength="20">
+            </div>
+
+            <div class="setup-section">
+                <label for="join-code">Code de la salle</label>
+                <input type="text" id="join-code" placeholder="Ex: ABC123" maxlength="6" style="text-transform: uppercase;">
+            </div>
+
+            <div class="setup-section">
+                <label for="join-password">Mot de passe (si requis)</label>
+                <input type="password" id="join-password" placeholder="Mot de passe">
+            </div>
+
+            <div class="button-group">
+                <button id="back-from-join-btn" class="btn btn-secondary">Retour</button>
+                <button id="confirm-join-btn" class="btn btn-primary">Rejoindre</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: RÈGLES DU JEU -->
+    <div id="rules-screen" class="modal hidden">
+        <div class="modal-content">
+            <h2>Règles du jeu</h2>
+            <div class="rules-content">
+                <h3>Objectif</h3>
+                <p>Faire deviner un mot (acteur, film ou série) à son coéquipier en parlant oralement avant que l'équipe adverse ne trouve.</p>
+
+                <h3>Déroulement d'un tour</h3>
+                <ol>
+                    <li>Un joueur reçoit un mot secret</li>
+                    <li>Il peut le relancer jusqu'à 3 fois pour en avoir un nouveau</li>
+                    <li>Une fois les 3 relances utilisées, il DOIT faire deviner le dernier mot</li>
+                    <li>Il fait deviner ORALEMENT à son coéquipier (en dehors de l'app)</li>
+                    <li>L'équipe adverse écoute et essaie aussi de deviner</li>
+                </ol>
+
+                <h3>Points</h3>
+                <ul>
+                    <li>Si le coéquipier trouve : +1 point pour son équipe</li>
+                    <li>Si l'équipe adverse trouve : +1 point pour eux</li>
+                </ul>
+
+                <h3>Rotation</h3>
+                <p>À chaque tour, on change de joueur actif ET d'équipe.</p>
+            </div>
+
+            <button id="close-rules-btn" class="btn btn-primary">Compris !</button>
+        </div>
+    </div>
+
+    <!-- MODAL: LOBBY -->
+    <div id="lobby-screen" class="modal hidden">
+        <div class="modal-content lobby-content">
+            <h1>Kikécomplice</h1>
+
+            <div class="lobby-info">
+                <p>Code de la salle: <strong id="lobby-room-code"></strong></p>
+                <p>Partagez ce code avec vos amis</p>
+            </div>
+
+            <div class="lobby-players">
+                <h3>Joueurs connectés</h3>
+                <ul id="lobby-players-list"></ul>
+            </div>
+
+            <div id="team-configuration">
+                <h3>Configuration des équipes</h3>
+
+                <div class="setup-section">
+                    <label for="num-teams">Nombre d'équipes</label>
+                    <select id="num-teams">
+                        <option value="2">2 équipes</option>
+                    </select>
+                    <small>Kikécomplice se joue à 2 équipes</small>
+                </div>
+
+                <div id="team-names-container"></div>
+            </div>
+
+            <div class="lobby-actions">
+                <button id="start-game-btn" class="btn btn-success hidden">Démarrer la partie</button>
+                <button id="leave-lobby-btn" class="btn btn-secondary">Quitter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉCRAN DE JEU -->
+    <div id="game-container" class="hidden">
+        <div class="game-header">
+            <h1>Kikécomplice</h1>
+            <div class="room-info" style="display: none;">
+                Salle: <span id="current-room"></span>
+            </div>
+        </div>
+
+        <!-- SCORES -->
+        <div id="scores-container"></div>
+
+        <!-- CARTE DE JEU -->
+        <div class="game-card">
+            <p id="round-counter" class="round-counter">Tour 1</p>
+
+            <div class="game-info">
+                <p id="game-message">En attente...</p>
+            </div>
+
+            <!-- INTERFACE JOUEUR ACTIF -->
+            <div id="active-player-interface" class="hidden">
+                <div class="word-display">
+                    <p class="category-label">Catégorie: <span id="word-category"></span></p>
+                    <h2 class="secret-word" id="secret-word"></h2>
+                </div>
+
+                <div class="reroll-info">
+                    <p>Relances restantes: <span id="rerolls-left">3</span>/3</p>
+                    <button id="reroll-btn" class="btn btn-secondary">🔄 Relancer le mot</button>
+                </div>
+
+                <div class="points-buttons">
+                    <p>Qui a trouvé ?</p>
+                    <div id="points-buttons-container"></div>
+                </div>
+
+                <button id="next-round-btn" class="btn btn-primary hidden">Tour suivant</button>
+            </div>
+
+            <!-- INTERFACE SPECTATEUR -->
+            <div id="spectator-interface" class="hidden">
+                <div class="spectator-info">
+                    <p id="spectator-message"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOUEURS EN LIGNE (OPTIONNEL) -->
+        <div class="players-panel hidden">
+            <h3>Joueurs en ligne</h3>
+            <ul id="players-list"></ul>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
